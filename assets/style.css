@@ -1,0 +1,94 @@
+/* Shared course stylesheet: Tufte-inspired, print-friendly. Every lesson and reference doc links this. */
+:root {
+  --ink: #1f1f1f;
+  --muted: #5f5f5f;
+  --rule: #d9d6cf;
+  --paper: #fffff8;
+  --accent: #8a2b1f;
+  --accent-soft: #f4ebe4;
+  --ok: #2f6b3a;
+  --ok-soft: #e7f1e6;
+  --bad: #9a2a22;
+  --bad-soft: #f6e5e2;
+  --measure: 40rem;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0; padding: 3rem 1.5rem 5rem;
+  background: var(--paper); color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  line-height: 1.55;
+}
+main { max-width: var(--measure); margin: 0 auto; }
+nav.crumbs { max-width: var(--measure); margin: 0 auto 2rem; font-size: .85rem; color: var(--muted); }
+nav.crumbs a { color: var(--muted); }
+h1 { font-weight: 400; font-size: 2.1rem; line-height: 1.15; margin: 0 0 .3rem; }
+.subtitle { font-style: italic; color: var(--muted); margin: 0 0 2rem; font-size: 1.1rem; }
+h2 { font-weight: 400; font-style: italic; font-size: 1.45rem; margin: 2.6rem 0 .6rem; }
+h3 { font-weight: 600; font-size: 1rem; margin: 1.6rem 0 .4rem; }
+p, li { hyphens: auto; }
+a { color: var(--accent); text-underline-offset: 2px; }
+code, kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85em; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+.cite { font-size: .75em; vertical-align: super; line-height: 0; }
+.small { font-size: .85rem; color: var(--muted); }
+
+/* Callouts */
+.callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: .8rem 1rem; margin: 1.4rem 0; }
+.callout.std::before   { content: "The standard says"; display: block; font: 600 .7rem/1.4 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+.callout.prac::before  { content: "In practice"; display: block; font: 600 .7rem/1.4 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ok); margin-bottom: .3rem; }
+.callout.prac { border-color: var(--ok); background: var(--ok-soft); }
+.callout.source { border-color: var(--ink); background: #f3f1ea; }
+.callout.source::before { content: "Primary source"; display: block; font: 600 .7rem/1.4 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .3rem; }
+.callout.ask { border-color: var(--muted); background: transparent; font-style: italic; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.4rem; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: .4rem .6rem; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; border-bottom: 1.5px solid var(--ink); }
+caption { caption-side: bottom; text-align: left; font-size: .8rem; color: var(--muted); padding-top: .4rem; }
+
+/* Flow diagram (horizontal steps) */
+.flow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: stretch; margin: 1.2rem 0; font-family: system-ui, sans-serif; font-size: .8rem; }
+.flow > div { flex: 1 1 6rem; border: 1px solid var(--ink); padding: .5rem; background: #fff; }
+.flow > div b { display: block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow > span { align-self: center; color: var(--muted); }
+
+/* Quiz (see assets/quiz.js) */
+.quiz { border: 1px solid var(--rule); padding: 1rem 1.2rem; margin: 1.4rem 0; background: #fff; }
+.quiz .q { font-weight: 600; margin: 0 0 .7rem; }
+.quiz button.opt {
+  display: block; width: 100%; text-align: left; margin: .35rem 0; padding: .55rem .8rem;
+  font: inherit; font-size: .95rem; background: var(--paper); border: 1px solid var(--rule); cursor: pointer; color: var(--ink);
+}
+.quiz button.opt:hover:not(:disabled) { border-color: var(--ink); }
+.quiz button.opt.right { background: var(--ok-soft); border-color: var(--ok); }
+.quiz button.opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.quiz .why { display: none; margin-top: .6rem; font-size: .92rem; }
+.quiz.done .why { display: block; }
+.quiz .retry { font: .8rem system-ui, sans-serif; margin-top: .5rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
+.score { font-family: system-ui, sans-serif; font-size: .9rem; color: var(--muted); }
+
+/* Recall-before-reveal */
+details.recall { border: 1px dashed var(--rule); padding: .7rem 1rem; margin: 1rem 0; }
+details.recall summary { cursor: pointer; font-style: italic; }
+
+/* Reference docs: denser two-column layout */
+body.ref main { max-width: 56rem; }
+body.ref nav.crumbs { max-width: 56rem; }
+.cols { columns: 2 22rem; column-gap: 2.5rem; }
+.cols > section { break-inside: avoid; margin-bottom: 1.2rem; }
+.cols h2 { margin-top: 0; font-size: 1.15rem; }
+dl.terms dt { font-weight: 600; margin-top: .7rem; }
+dl.terms dd { margin: .1rem 0 0 0; }
+dl.terms dd .avoid { display: block; font-size: .8rem; color: var(--muted); }
+
+@media print {
+  body { background: #fff; padding: 0; font-size: 10.5pt; }
+  nav.crumbs, .quiz button.retry, .noprint { display: none; }
+  .quiz .why { display: block; }
+  a { color: var(--ink); text-decoration: none; }
+  h2 { break-after: avoid; }
+  table, .callout, .quiz { break-inside: avoid; }
+}

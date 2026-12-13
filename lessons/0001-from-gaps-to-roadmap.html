@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: From gaps to roadmap</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="crumbs">TOGAF for roadmaps · Lesson 1 · <a href="../reference/roadmap-cheatsheet.html">Cheat sheet</a></nav>
+<main>
+<h1>From gaps to roadmap</h1>
+<p class="subtitle">How TOGAF gets from “here’s the target state” to a sequenced roadmap a sponsor can sign. About 40 minutes.</p>
+
+<p><b>Your win today:</b> a first-draft roadmap skeleton for your real piece of work, with gaps grouped into work packages and 1–3 Transition Architectures, written in the terms other TOGAF architects use.</p>
+
+<p>You already design target states for a living. TOGAF doesn’t change that part. What it adds is a <em>disciplined way to cross the distance</em> from today to the target. That happens in Phases E and F of the ADM (Architecture Development Method).<sup class="cite"><a href="https://www.opengroup.org/togaf">1</a></sup> Keep the <a href="../reference/roadmap-cheatsheet.html">cheat sheet</a> open in another tab.</p>
+
+<h2>1 · Where the roadmap comes from</h2>
+
+<div class="flow">
+  <div><b>B · C · D</b>Baseline + Target per domain → gaps</div><span>→</span>
+  <div><b>E</b>Gaps → work packages → Transition Architectures → draft Roadmap</div><span>→</span>
+  <div><b>F</b>Value, cost, risk → sequence → final Roadmap and Plan</div>
+</div>
+
+<p>The one distinction to take away from this lesson:</p>
+<div class="callout std">Phase E (Opportunities & Solutions) <b>identifies</b> what has to be delivered: the work packages, the Transition Architectures and an initial Architecture Roadmap. Phase F (Migration Planning) <b>prioritises, costs and sequences</b> that work, and finalises the Roadmap and the Implementation and Migration Plan.</div>
+<div class="callout prac">On a small piece of work, E and F often happen in the same two workshops. Keep the distinction anyway. “Here’s what we must change” and “here’s the order we can afford” are different conversations, often with different people in the room.</div>
+
+<h2>2 · Gap analysis: the raw material</h2>
+<p>Put the baseline building blocks in rows and the target ones in columns, then classify every cell. Our running example is a retailer moving order handling off an on-prem monolith:</p>
+
+<table>
+<tr><th>Baseline ↓ / Target →</th><th>Cloud Order Service</th><th>Event streaming</th><th>Central identity (SSO)</th><th>Eliminated</th></tr>
+<tr><td>Order monolith</td><td>Included (re-platformed)</td><td></td><td></td><td></td></tr>
+<tr><td>Nightly batch to ERP</td><td></td><td></td><td></td><td>✗ retire</td></tr>
+<tr><td>Local user DB</td><td></td><td></td><td></td><td>✗ retire</td></tr>
+<tr><td><b>New</b></td><td></td><td>build</td><td>buy</td><td></td></tr>
+<caption>Each empty cell is a decision you made, or one you missed. Gaps also include skills and process: “Ops team has no Kafka skills” is a gap too.</caption>
+</table>
+
+<details class="recall"><summary>Before you open this: what should you check about every “Eliminated” item?</summary>
+<p>Whether removing it was <em>deliberate</em>. An eliminated service is either a planned decommission (which is work) or something someone forgot to carry into the target (which is a defect in the target).</p></details>
+
+<h2>3 · Work packages: grouping the gaps</h2>
+<p>Phase E consolidates the gaps from every domain into a <b>Consolidated Gaps, Solutions & Dependencies matrix</b>. Its columns are: No. · Domain · Gap · Potential solutions · Dependencies. Gaps that share a solution, or that can’t ship without each other, become one <b>work package</b>.</p>
+<table>
+<tr><th>#</th><th>Domain</th><th>Gap</th><th>Solution</th><th>Depends on</th></tr>
+<tr><td>1</td><td>Technology</td><td>No event platform</td><td>Managed Kafka</td><td>n/a</td></tr>
+<tr><td>2</td><td>Application</td><td>Batch ERP feed</td><td>Order events → ERP</td><td>1</td></tr>
+<tr><td>3</td><td>Application</td><td>No SSO</td><td>IdP (buy)</td><td>n/a</td></tr>
+<tr><td>4</td><td>Business</td><td>Ops lack streaming skills</td><td>Training + runbooks</td><td>1</td></tr>
+<caption>Gaps 1, 2 and 4 become the “Event backbone” work package. Gap 3 is a separate “Identity” package.</caption>
+</table>
+
+<h2>4 · Transition Architectures: the stepping stones</h2>
+<p>A <b>Transition Architecture</b> is an intermediate <em>state</em> of the enterprise between baseline and target. It is not a project. A good one is stable, the business could operate in it for months, and it delivers value on its own.</p>
+<table>
+<tr><th>Building block</th><th>Baseline</th><th>Transition 1</th><th>Transition 2 (= Target)</th></tr>
+<tr><td>Identity</td><td>Local DB</td><td><b>SSO</b></td><td>SSO</td></tr>
+<tr><td>Integration</td><td>Nightly batch</td><td><b>Events + batch fallback</b></td><td>Events only</td></tr>
+<tr><td>Order handling</td><td>Monolith</td><td>Monolith</td><td><b>Cloud Order Service</b></td></tr>
+<caption>A Transition Architecture State Evolution table: one row per building block, one column per state. This table <em>is</em> the heart of your roadmap.</caption>
+</table>
+<div class="callout prac">Draw the roadmap as states (T1, T2…) and hang the work packages <em>between</em> them. Sponsors approve outcomes. A list of projects invites line-by-line cuts.</div>
+
+<h2>5 · Phase F: putting it in order</h2>
+<p>In F you give each work package a business value, estimate its cost and timing, and sequence the packages by value against risk (TOGAF’s <b>Business Value Assessment</b> technique). High-value, low-risk packages go early. High-value, high-risk packages are kept but de-risked first. That gives you the finalised <b>Architecture Roadmap</b> and the <b>Implementation and Migration Plan</b>, which you hand to portfolio and project management. Once delivery starts, Phase G holds projects to the plan through Architecture Contracts.</p>
+
+<hr>
+<h2>Check yourself</h2>
+<p class="small">Answer from memory before you look back up. The effort of recalling is what makes it stick.</p>
+
+<div class="quiz" data-answer="0">
+  <p class="q">1. A baseline service has no counterpart anywhere in the target. How is it classified?</p>
+  <button class="opt">Eliminated: confirm it’s a deliberate decommission</button>
+  <button class="opt">New: plan to build or buy it</button>
+  <button class="opt">Included: carry it forward unchanged</button>
+  <div class="why">It’s <b>Eliminated</b>. Retiring it is work, and if it wasn’t deliberate, your target has a hole in it.</div>
+</div>
+
+<div class="quiz" data-answer="0">
+  <p class="q">2. Work packages and Transition Architectures are named. The sponsor now wants costs, business value and a sequence. Which phase are you in?</p>
+  <button class="opt">Phase F, Migration Planning</button>
+  <button class="opt">Phase E, Opportunities & Solutions</button>
+  <button class="opt">Phase G, Implementation Governance</button>
+  <div class="why"><b>F</b>. E identified the work; F values, costs and sequences it.</div>
+</div>
+
+<div class="quiz" data-answer="0">
+  <p class="q">3. Which of these best describes a good Transition Architecture?</p>
+  <button class="opt">A stable state delivering measurable business value</button>
+  <button class="opt">A project plan listing every delivery milestone</button>
+  <button class="opt">A partial target diagram showing unfinished work</button>
+  <div class="why">It’s a <b>state</b> the business can operate in, and it’s worth reaching in its own right.</div>
+</div>
+
+<div class="quiz" data-answer="0">
+  <p class="q">4. Where is the Architecture Roadmap first created, and where is it finalised?</p>
+  <button class="opt">Created in E, finalised in F</button>
+  <button class="opt">Created in A, finalised in E</button>
+  <button class="opt">Created in F, finalised in G</button>
+  <div class="why">The <b>initial</b> roadmap comes out of E. F <b>finalises</b> it after valuing and sequencing the work.</div>
+</div>
+
+<div class="quiz" data-answer="0">
+  <p class="q">5. Which artifact groups gaps from every domain into candidate work packages?</p>
+  <button class="opt">Consolidated Gaps, Solutions and Dependencies matrix</button>
+  <button class="opt">Implementation Factor Assessment and Deduction matrix</button>
+  <button class="opt">The Transition Architecture State Evolution table</button>
+  <div class="why">The <b>Consolidated Gaps</b> matrix. The Factor matrix records risks, assumptions and constraints. The State Evolution table shows how building blocks change from one state to the next.</div>
+</div>
+
+<div class="quiz" data-answer="0">
+  <p class="q">6. On a value/risk matrix, what sits in the high-value, low-risk quadrant?</p>
+  <button class="opt">Prime candidates to schedule early</button>
+  <button class="opt">Candidates to drop or rethink</button>
+  <button class="opt">Items to defer until later</button>
+  <div class="why">They’re your early moves. Low-value, high-risk items are the ones to drop or rethink.</div>
+</div>
+<p class="score" id="score"></p>
+
+<hr>
+<h2>Now do it on your real problem (15 min)</h2>
+<ol>
+  <li>List <b>5–8 gaps</b> between your baseline and target. Include at least one people or process gap.</li>
+  <li>Add a <b>Depends on</b> column and group the gaps into <b>2–4 work packages</b>.</li>
+  <li>Name <b>1–2 Transition Architectures</b>. For each, write one sentence on why the business would be happy to stop there for a while.</li>
+  <li>Mark each work package <b>H/M/L for value and for risk</b>, and put them in order.</li>
+</ol>
+<p>Paste the result back to me and I’ll review it as a TOGAF practitioner would. That review is lesson 2.</p>
+
+<div class="callout source">The TOGAF Standard, 10th Edition: the chapters on <b>Phase E</b>, <b>Phase F</b>, <b>Gap Analysis</b> and <b>Migration Planning Techniques</b>. It’s a <a href="https://publications.opengroup.org/c220">free download from The Open Group after registration</a>, and the <a href="https://www.opengroup.org/togaf">TOGAF overview page</a> links to it. Read Phase E first; it’s about 15 pages.</div>
+
+<div class="callout ask">Anything unclear, or not matching your situation? Ask me. I’m your teacher for this. For example: “How would this work if we use SAFe?” or “Is one Transition Architecture enough?”</div>
+
+<p class="small">Next: Lesson 2 reviews your roadmap draft. · <a href="../reference/roadmap-cheatsheet.html">Cheat sheet</a></p>
+<p class="small"><sup>1</sup> <a href="https://www.opengroup.org/togaf">The Open Group, The TOGAF Standard, 10th Edition</a>. Phase descriptions are paraphrased; see RESOURCES.md › Gaps.</p>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
