@@ -10,105 +10,119 @@
 <nav class="crumbs"><a href="../lessons/0001-from-gaps-to-roadmap.html">Lesson 1: From gaps to roadmap</a> · Reference</nav>
 <main>
 <h1>From gaps to roadmap</h1>
-<p class="subtitle">TOGAF Phases E and F on one page: keep it open while you build the roadmap.</p>
+<p class="subtitle">TOGAF 10 Phases E and F on one page: keep it open while you build the roadmap.</p>
 
 <div class="flow">
-  <div><b>Phases B–D</b>Baseline, target and gaps for each domain (Business, Data, Application, Technology)</div><span>→</span>
-  <div><b>Phase E</b>Consolidate the gaps into <em>work packages</em>, define <em>Transition Architectures</em> and draft the <em>Roadmap</em></div><span>→</span>
-  <div><b>Phase F</b>Value, cost, prioritise and sequence the work, then <em>finalise</em> the Roadmap and Implementation & Migration Plan</div><span>→</span>
-  <div><b>Phase G</b>Hold delivery to it with Architecture Contracts and compliance reviews</div>
+  <div><b>Phases B–D</b>Baseline, target, gaps and candidate roadmap components for each domain</div><span>→</span>
+  <div><b>Phase E</b>Consolidate the gaps into <em>work packages</em>, define the <em>SBBs</em> and <em>Transition Architectures</em>, and produce the <em>initial complete</em> Roadmap</div><span>→</span>
+  <div><b>Phase F</b>Value, cost and risk; agree priority; <em>finalise</em> the Roadmap and the Implementation & Migration Plan</div><span>→</span>
+  <div><b>Phase G</b>Hold delivery to it with Architecture Contracts</div>
 </div>
 
 <div class="cols">
 <section>
-<h2>Phase E: <em>what</em> are we delivering?</h2>
+<h2>Phase E steps <span class="small">(ADM §9.3)</span></h2>
 <ol class="small">
-  <li>Confirm the key change attributes and business constraints</li>
-  <li>Consolidate the gap analysis results from B–D</li>
-  <li>Consolidate requirements and interoperability needs</li>
-  <li>Refine dependencies; confirm readiness and risk</li>
-  <li>Choose the Implementation & Migration Strategy</li>
-  <li>Identify and group the <b>work packages</b></li>
-  <li>Identify the <b>Transition Architectures</b></li>
-  <li>Create the <b>initial</b> Architecture Roadmap and Implementation & Migration Plan</li>
+  <li>Determine/confirm key corporate change attributes</li>
+  <li>Determine business constraints for implementation</li>
+  <li>Review and consolidate the gap analysis results from B–D</li>
+  <li>Review consolidated requirements across business functions</li>
+  <li>Consolidate and reconcile interoperability requirements</li>
+  <li>Refine and validate dependencies</li>
+  <li>Confirm readiness and risk for business transformation</li>
+  <li>Formulate the Implementation & Migration Strategy</li>
+  <li>Identify and group major <b>work packages</b></li>
+  <li>Identify <b>Transition Architectures</b></li>
+  <li>Create the Architecture Roadmap & Implementation and Migration Plan (draft)</li>
 </ol>
 </section>
 
 <section>
-<h2>Phase F: <em>in what order, and is it worth it?</em></h2>
+<h2>Phase F steps <span class="small">(ADM §10.3)</span></h2>
 <ol class="small">
-  <li>Line up with portfolio and project management</li>
-  <li>Give each work package a <b>business value</b></li>
-  <li>Estimate resources, timings and delivery vehicles</li>
-  <li>Prioritise using <b>cost/benefit and risk</b></li>
+  <li>Confirm interactions with the management frameworks (business planning, EA, portfolio/project management, operations)</li>
+  <li>Assign a <b>business value</b> to each work package</li>
+  <li>Estimate resources, timings and delivery vehicle (capital vs run costs)</li>
+  <li>Prioritise by <b>cost/benefit and risk</b>; stakeholders agree the order</li>
   <li>Confirm the Roadmap; update the Architecture Definition Document</li>
-  <li><b>Finalise</b> the Implementation & Migration Plan</li>
+  <li>Complete the Implementation & Migration Plan (Transition Architectures become portfolio milestones)</li>
   <li>Close the cycle and record lessons learned</li>
 </ol>
 </section>
 
 <section>
-<h2>Gap analysis matrix</h2>
+<h2>Gap analysis <span class="small">(Techniques §5.2)</span></h2>
 <table>
-<tr><th>Baseline ↓ / Target →</th><th>Target A</th><th>Target B</th><th>Eliminated</th></tr>
+<tr><th>Baseline ABB ↓ / Target ABB →</th><th>Target A</th><th>Target B</th><th>Eliminated</th></tr>
 <tr><td>Baseline X</td><td>Included</td><td></td><td></td></tr>
-<tr><td>Baseline Y</td><td></td><td></td><td>✗ decommission</td></tr>
-<tr><td><b>New</b></td><td></td><td>build / buy</td><td></td></tr>
+<tr><td>Baseline Y</td><td></td><td></td><td>correct? or omission?</td></tr>
+<tr><td><b>New</b></td><td></td><td>develop / procure</td><td></td></tr>
 </table>
-<p class="small"><b>Included</b>: carried forward (possibly changed). <b>Eliminated</b>: in the baseline but not the target; check whether that's deliberate or an oversight. <b>New</b>: in the target but not the baseline, so it has to be built or bought. Gaps can be in people, process, skills and data too, not only systems.</p>
+<p class="small">Only the entries under <b>Eliminated</b> or <b>New</b> are gaps. Explain each Eliminated item (“correctly eliminated”) or reinstate it (an accidental omission). Fill each New item by developing or procuring. Gap sources include people, process, tools, information, measurement, financial, facilities and data (§5.1).</p>
 </section>
 
 <section>
-<h2>Migration planning techniques</h2>
+<h2>Phase E/F artifacts <span class="small">(Content §3.6.8–9)</span></h2>
 <table>
-<tr><th>Technique</th><th>Key columns</th></tr>
-<tr><td>Consolidated Gaps, Solutions & Dependencies matrix</td><td>No. · Domain · Gap · Potential solutions · Dependencies</td></tr>
-<tr><td>Implementation Factor Assessment & Deduction matrix</td><td>Factor · Description · Deduction</td></tr>
-<tr><td>Architecture Definition Increments table</td><td>Transition Architectures × the projects delivering them</td></tr>
-<tr><td>Transition Architecture State Evolution table</td><td>Building block × its state in each transition</td></tr>
-<tr><td>Business Value Assessment</td><td>Value index vs risk index, plotted on a matrix</td></tr>
+<tr><th>Artifact</th><th>Phase</th><th>What it holds</th></tr>
+<tr><td>Implementation Factor catalog</td><td>E</td><td>Factor · description · deduction (risks, issues, assumptions, dependencies, actions, impacts)</td></tr>
+<tr><td>Consolidated Gaps, Solutions & Dependencies matrix</td><td>E</td><td>Gaps grouped, with potential solutions and dependencies; drives work packages</td></tr>
+<tr><td>Architecture Definition Increments table</td><td>E</td><td>Projects × Transition Architectures: each project’s incremental deliverables</td></tr>
+<tr><td>Project Context diagram · Benefits diagram</td><td>E</td><td>Scope of a work package · opportunities by size, benefit and complexity</td></tr>
+<tr><td>Transition Architecture State Evolution table</td><td>F</td><td>Service × Transition Architecture, marked new / retain / transition / replace</td></tr>
+<tr><td>Business Value and Risk Matrix</td><td>F</td><td>Weighted value index vs risk index per project</td></tr>
 </table>
 </section>
 
 <section>
-<h2>Strategy choices (Phase E)</h2>
-<p class="small"><b>Strategy:</b> Greenfield (start fresh) · Revolutionary (radical step change) · Evolutionary (incremental, the usual case).<br>
-<b>Approach:</b> Quick Win · Achievable Targets · Value Chain Method.</p>
+<h2>Strategy choices <span class="small">(ADM §9.3.8)</span></h2>
+<p class="small"><b>Basic approach:</b> Greenfield (completely new) · Revolutionary (radical; switch on, switch off) · Evolutionary (convergence: parallel running or phased).<br>
+<b>Implementation methodology:</b> Quick win (snapshots) · Achievable targets · Value chain method.</p>
+<h2>Existing systems <span class="small">(ADM §9.3.9)</span></h2>
+<p class="small"><b>Mainstream</b>: part of the future · <b>Contain</b>: expected to be replaced <em>or modified</em> within the horizon · <b>Replace</b>: to be replaced within the horizon.</p>
 </section>
 
 <section>
-<h2>A good Transition Architecture is…</h2>
+<h2>Transition Architectures <span class="small">(ADM §9.3.10; Intro §4.84)</span></h2>
 <ul class="small">
-  <li>A <b>stable, operable</b> state that the business could live in for a while</li>
-  <li>One that <b>delivers measurable value</b> on its own</li>
-  <li>Defined by the <b>state of each building block</b>, not by a list of projects</li>
-  <li>Usually 1–3 of them; more than that and nobody reads the roadmap</li>
+  <li>A formal description of one <b>state</b> at an architecturally significant point in time. Not a project.</li>
+  <li>Each <b>should provide measurable business value</b></li>
+  <li>The gaps between them needn’t be equal in length</li>
+  <li>Put difficult activities <b>after</b> the ones that most easily deliver missing capability, unless there’s a compelling reason not to</li>
+  <li>Shaped by the enterprise’s capacity to create and absorb change</li>
 </ul>
 </section>
 
 <section>
-<h2>Value / risk matrix</h2>
-<table>
-<tr><th></th><th>Low risk</th><th>High risk</th></tr>
-<tr><th>High value</th><td>Do early</td><td>Do, but de-risk first</td></tr>
-<tr><th>Low value</th><td>Fill gaps / defer</td><td>Drop or rethink</td></tr>
-</table>
+<h2>Prioritising <span class="small">(ADM §10.3.4; Content §3.6.9.2)</span></h2>
+<ul class="small">
+  <li><b>Value index</b>: compliance with principles, financial contribution, strategic alignment, competitive position</li>
+  <li><b>Risk index</b>: size and complexity, technology, organisational capacity, impact of failure</li>
+  <li>Weights are approved by senior management, <b>before the options are known</b></li>
+  <li>A low-value project can rank high if it sits on the critical path to a large benefit</li>
+  <li>Understand the residual risk at the agreed funding line</li>
+</ul>
+</section>
+
+<section>
+<h2>Four key concepts <span class="small">(ADM §9.5)</span></h2>
+<p class="small"><b>Architecture Roadmap</b>: work packages on a timeline that realise the target. <b>Work package</b>: a logical group of changes; it can be part of a project, a whole project or a programme. <b>Transition Architecture</b>: an interim target the organisation can converge on. <b>Implementation and Migration Plan</b>: the schedule of projects.</p>
 </section>
 
 <section>
 <h2>Traps</h2>
 <ul class="small">
-  <li>E vs F: E <em>identifies</em> the work; F <em>prioritises, costs and sequences</em> it</li>
-  <li>The Roadmap is first drafted in <b>E</b> and finalised in <b>F</b></li>
-  <li>A Transition Architecture is a <em>state</em>, not a project</li>
-  <li>G (governing the build) is not H (changing the architecture afterwards)</li>
-  <li>Only produce the artifacts your stakeholders will actually read</li>
+  <li>E produces the <em>initial complete</em> Roadmap; F <em>finalises</em> it</li>
+  <li>E also defines the SBBs that finalise the target (ADM §9.1)</li>
+  <li>State Evolution table = F; Definition Increments table = E</li>
+  <li>TOGAF 9.2 names you may still hear: “Implementation Factor Assessment & Deduction matrix” and “Business Value Assessment technique”</li>
+  <li>Phase G (governing the build) is not Phase H (changing the architecture afterwards)</li>
 </ul>
 </section>
 </div>
 
 <hr>
-<p class="small">Sources: <a href="https://www.opengroup.org/togaf">The TOGAF Standard, 10th Edition (The Open Group)</a>. Full text: <a href="https://publications.opengroup.org/c220">free download after registration</a>. The step lists are paraphrased and haven't been checked word for word against the standard; see <code>RESOURCES.md</code> › Gaps.</p>
+<p class="small">Checked against <em>The TOGAF Standard, 10th Edition (2025 update), Fundamental Content</em> (C220). ADM = Architecture Development Method; Techniques = ADM Techniques; Content = Architecture Content; Intro = Introduction and Core Concepts. Step names follow the standard; other text is paraphrase. <a href="https://www.opengroup.org/togaf">The Open Group: TOGAF</a>.</p>
 </main>
 </body>
 </html>
